@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherVault - Base de Datos de Videojuegos</title>
+
+    <!-- Link de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Link de mi css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="abstract-background">
+    <!-- Header de la pagina, en donde se encuentra el nombre de la pagina y una barra de busqueda -->
+    <header class="custom-header py-3 sticky-top">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 text-white fw-bold mb-0">
+                    Aether<span style="color: #8b5cf6;">Vault</span>
+                </h1>
+                <div class="d-flex align-items-center">
+                    <!-- Aqui se usa un input oara buscar los videojuegos disponibles por su nombre -->
+                    <input type="text" id="searchInput" placeholder="Buscar título..."
+                        class="form-control form-control-sm me-2 search-input">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Esta es la seccion de presentacion de la pagina/database -->
+    <section class="py-5">
+        <div class="container text-center">
+            <h2 class="section-title display-4 fw-bold mb-3">Videogames Database 2025</h2>
+            <p class="lead mb-4">AetherVault es una base de datos basica y gratuita, la cual muestra los juegos mas
+                vendidos y jugados de los ultimos años.</p>
+        </div>
+    </section>
+
+    <!-- Esta es la seccion de la pagina en donde se mostraran los videojuegos -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h1 text-white">LISTA DE VIDEOJUEGOS</h2>
+            
+                <!-- Se utiliza el componente Buttons para los botones de avanzar y retroceder -->
+                <div>
+                    <button id="prevPage" class="btn btn-outline-primary me-2" title="Página anterior">
+                        ←
+                    </button>
+                    <button id="nextPage" class="btn btn-outline-primary" title="Página siguiente">
+                        →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Esta es la seccion en donde se filtran los juegos por plataforma -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="p-3 rounded filter-container">
+                        <!-- Se utiliza el componente de Button Group para hacer los botones filtro -->
+                        <div class="btn-group flex-wrap" role="group">
+                            <button type="button" class="btn btn-outline-light filter-btn active" data-platform="all">
+                                Todas las Plataformas
+                            </button>
+                            <button type="button" class="btn btn-outline-light filter-btn" data-platform="pc">
+                                PC
+                            </button>
+                            <button type="button" class="btn btn-outline-light filter-btn"
+                                data-platform="playstation 5">
+                                PlayStation 5
+                            </button>
+                            <button type="button" class="btn btn-outline-light filter-btn" data-platform="xbox">
+                                Xbox Series
+                            </button>
+                            <button type="button" class="btn btn-outline-light filter-btn"
+                                data-platform="nintendo switch">
+                                Switch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aqui se crear el Grid que contiene a todos los juegos visibles en la pagina -->
+            <div id="gamesGrid" class="row g-3">
+            </div>
+
+            <!-- Se utiliza el componente Pagination para avanzar mediante numeracion en la lista de videojuegos -->
+            <nav class="mt-4">
+                <ul id="pagination" class="pagination justify-content-center">
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Footer de la pagina, donde esta a informacion legal y los logos de las redes sociales de la pagina -->
+    <footer class="custom-footer py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="small mb-2">
+                        AetherVault es un trabajo para la evaluacion 3 de Desarrollo web.
+                        Todos los derechos de marca pertenecen a sus respectivos dueños.
+                    </p>
+                    <p class="small mb-0">
+                        &copy; 2025 AetherVault
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="d-flex justify-content-md-end justify-content-center gap-4 align-items-center">
+                        <a href="https://store.steampowered.com/" target="_blank" class="text-decoration-none">
+                            <img src="assets/icons/steam.png" alt="Icono de Steam - Tienda oficial"
+                                class="social-icon steam-icon">
+                        </a>
+                        <a href="https://discord.gg/" target="_blank" class="text-decoration-none">
+                            <img src="assets/icons/discord.png" alt="Icono de Discord - Comunidad"
+                                class="social-icon discord-icon">
+                        </a>
+                        <a href="https://twitter.com/" target="_blank" class="text-decoration-none">
+                            <img src="assets/icons/twitter.png" alt="Icono de Twitter - Red social"
+                                class="social-icon twitter-icon">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link del js de bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Link de mi js -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
