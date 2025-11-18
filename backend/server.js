@@ -21,7 +21,7 @@ connection.connect((err) => {
     console.log('Conectado a MySQL - Base de datos JuegosPlataformasDB');
 });
 
-// RUTA PRINCIPAL - Obtener todos los juegos con plataformas
+// Obtener todos los juegos con plataformas - Ruta principal
 app.get('/api/juegos', (req, res) => {
     const sql = `
         SELECT 
